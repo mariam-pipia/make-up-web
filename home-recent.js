@@ -4,7 +4,7 @@
 
     if (!section || !grid || typeof LumeraRecent === "undefined" || LumeraRecent.read().length === 0) return;
 
-    const API_BASE = window.LumeraAuth ? window.LumeraAuth.apiUrl("") : "http://127.0.0.1:5269/api";
+    const API_BASE = window.LumeraAuth ? window.LumeraAuth.apiUrl("") : (["5500", "5501"].includes(window.location.port) || window.location.protocol === "file:" ? "http://127.0.0.1:5269" : "") + "/api";
 
     function escapeHtml(value) {
         return String(value ?? "")

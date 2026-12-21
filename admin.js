@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5269/api";
+const API_URL = (["5500", "5501"].includes(window.location.port) || window.location.protocol === "file:" ? "http://127.0.0.1:5269" : "") + "/api";
 
 const totalOrders = document.getElementById("totalOrders");
 const pendingOrders = document.getElementById("pendingOrders");

@@ -1,7 +1,9 @@
 (function () {
     const API_PORT = 5269;
     const API_HOST = window.location.hostname === "localhost" ? "localhost" : "127.0.0.1";
-    const API_BASE = `http://${API_HOST}:${API_PORT}/api`;
+    const IS_LOCAL_DEV = ["5500", "5501"].includes(window.location.port) || window.location.protocol === "file:";
+    // Local Live Server -> local backend; deployed site -> same server ("/api")
+    const API_BASE = IS_LOCAL_DEV ? `http://${API_HOST}:${API_PORT}/api` : "/api";
     const SAFE_PAGE = /^[A-Za-z0-9_-]+\.html(\?id=\d{1,9})?(#[A-Za-z0-9_-]+)?$/;
     const AUTH_PAGES = ["login.html", "register.html"];
 

@@ -3,7 +3,7 @@
 
     const STORAGE_KEY = "lumeraWishlist";
     const CART_KEY = "lumeraCart";
-    const API_URL = "http://127.0.0.1:5269/api/products";
+    const API_URL = (["5500", "5501"].includes(window.location.port) || window.location.protocol === "file:" ? "http://127.0.0.1:5269" : "") + "/api/products";
     const CURRENCY = "₾";
     const MAX_QUANTITY = 99;
 
