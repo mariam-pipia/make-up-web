@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Face Makeup | LUMÉRA BEAUTY</title>
+    <meta name="description" content="Foundations, concealers, blushes, bronzers, powders and highlighters from LUMÉRA BEAUTY.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LUMÉRA BEAUTY">
+    <meta property="og:title" content="Face Makeup | LUMÉRA BEAUTY">
+    <meta property="og:description" content="Foundations, concealers, blushes, bronzers, powders and highlighters from LUMÉRA BEAUTY.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="website icon" type="png" href="LUMÉRA Beauty Satin Bow Logo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --blush: #e8b4b8;
+            --blush-dark: #d9959b;
+            --nude: #faf3ef;
+            --black: #161313;
+            --gray: #6f6560;
+            --line: rgba(22, 19, 19, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            color: var(--black);
+            background: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .shop-controls {
+            align-items: center;
+            padding: 25px 40px 0;
+            margin-top: -79px;
+        
+        }
+
+        .shop-controls select {
+            padding: 10px 10px;
+            border: 1px solid #000000;
+            background: white;
+            font-family: 'Jost', sans-serif;
+            outline: none;
+            cursor: pointer;
+            width: 120px;
+        }
+
+
+        .text {
+            text-align: center;
+            margin: 100px 0 40px;
+        }
+
+        .text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 500;
+            letter-spacing: 4px;
+        }
+
+        .text p {
+            color: #9b8585;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+            padding: 0 40px;
+        }
+
+        .product-card {
+            background: #fff;
+            padding: 19px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            font-size: 16px;
+            font-weight: 400;
+            margin: 15px 0 8px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .add-cart {
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            color: black;
+            border: 1px solid #000000b7;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            margin-top: 9px;
+            z-index: 1;
+        }
+
+        .add-cart::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--blush);
+            transition: width 0.5s ease;
+            z-index: -1;
+        }
+
+        .add-cart:hover::before {
+            width: 100%;
+        }
+
+        .add-cart:hover {
+            color: white;
+        }
+
+        .add-cart span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--blush-dark);
+            color: white;
+            border-radius: 50%;
+            width: 19px;
+            height: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .footer {
+            background: var(--nude);
+            border-top: 1px solid var(--line);
+            margin-top: 100px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 0.9fr 1.4fr;
+            gap: 60px;
+            padding: 80px 0 60px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 500;
+            letter-spacing: 8px;
+            margin-top: 40px;
+        }
+
+        .logo span {
+            display: block;
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            letter-spacing: 9px;
+            color: var(--blush-dark);
+            margin-top: 10px;
+        }
+
+        .brand-text {
+            margin: 24px 0 28px;
+            max-width: 260px;
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+
+        .social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            color: var(--black);
+            transition: 0.3s;
+        }
+
+        .social a:hover {
+            background: var(--blush);
+            border-color: var(--blush);
+            transform: translateY(-3px);
+        }
+
+        .footer h3 {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 26px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--gray);
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--black);
+            padding-left: 5px;
+        }
+
+        .newsletter h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            letter-spacing: 2px;
+            line-height: 1.3;
+        }
+
+        .newsletter p {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+
+        .newsletter input {
+            width: 100%;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border: 1px solid var(--line);
+            background: #fff;
+            font-family: 'Jost', sans-serif;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .newsletter button {
+            width: 100%;
+            padding: 16px;
+            background: var(--blush);
+            border: none;
+            color: var(--black);
+            font-family: 'Jost', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .newsletter button:hover {
+            background: var(--blush-dark);
+        }
+
+        .form-message {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--blush-dark);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-bottom .container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding-top: 28px;
+            padding-bottom: 30px;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--gray);
+        }
+
+        .payments {
+            display: flex;
+            gap: 16px;
+            font-size: 30px;
+            color: var(--gray);
+        }
+
+        .made-with-love {
+            text-align: right;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 16px !important;
+        }
+
+        .made-with-love i {
+            color: var(--blush-dark);
+        }
+
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 15px;
+                gap: 12px;
+            }
+
+            .product-card {
+                padding: 10px;
+            }
+
+            .product-card img {
+                height: 190px;
+            }
+
+            .text {
+                margin: 65px 0 30px;
+            }
+
+            .text h1 {
+                font-size: 26px;
+            }
+
+            .shop-controls {
+                padding: 20px 15px 0;
+            }
+
+            .container {
+                padding: 0 24px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px 24px;
+                padding: 60px 0 40px;
+            }
+
+            .brand,
+            .newsletter {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom .container {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+                gap: 18px;
+            }
+
+            .made-with-love {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="auth-nav.css">
+    <link rel="stylesheet" href="storefront.css">
+</head>
+
+<body>
+
+    <div class="cont">
+        <div class="nav">
+
+            <div class="shua">
+                <img src="LUMÉRA Beauty Satin Bow Logo.png" alt="LUMÉRA Beauty Logo" class="src" width="200" height="100">
+            </div>
+
+            <div class="le">
+                <a href="index.html">HOME</a>
+                <a href="aboutus.html">ABOUT US</a>
+                <a href="contact.html">CONTACT</a>
+                <a href="wishlist.html" class="wishlist-link">WISHLIST <span class="wishlist-count">0</span></a>
+            </div>
+
+            <div class="ri">
+
+                <div class="account-links">
+                    <a href="login.html" data-auth="guest" data-auth-login>LOGIN</a>
+                    <a href="register.html" data-auth="guest">REGISTER</a>
+                    <a href="account.html" data-auth="customer" hidden>MY ACCOUNT</a>
+                </div>
+
+                <div class="input-container">
+                    <input type="text" id="searchInput" name="text" class="input" placeholder="search...">
+
+                    <span class="icon">
+                        <svg width="19px" height="19px" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 5H20" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M14 8H17" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M21 11.5C21 16.75 16.75 21 11.5 21C6.25 21 2 16.75 2 11.5C2 6.25 6.25 2 11.5 2"
+                                stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M22 22L20 20" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </div>
+
+          <div class="cart-icon">
+    <a href="Cart.html" aria-label="Open your beauty bag" style="display:inline-flex;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
+            viewBox="0 0 24 24" fill="none" stroke="black"
+            stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3h2l2.5 12h11l2-9H6"/>
+            <circle cx="9" cy="19" r="1"/>
+            <circle cx="18" cy="19" r="1"/>
+        </svg>
+    </a>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shop-controls">
+        <select id="sortPrice">
+            <option value="default">Sort by price</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <section id="foundations">
+        <div class="text">
+            <h1>FOUNDATIONS</h1>
+            <p>Your Perfect Base Starts Here.</p>
+        </div>
+        <div id="foundation-products" class="product-grid"></div>
+    </section>
+
+    <section id="concealers">
+        <div class="text">
+            <h1>CONCEALERS</h1>
+            <p>Conceal, Brighten & Perfect.</p>
+        </div>
+        <div id="concealer-products" class="product-grid"></div>
+    </section>
+
+    <section id="blushes">
+        <div class="text">
+            <h1>BLUSHES</h1>
+            <p>A Touch of Natural Color.</p>
+        </div>
+        <div id="blush-products" class="product-grid"></div>
+    </section>
+
+    <section id="bronzers">
+        <div class="text">
+            <h1>BRONZERS</h1>
+            <p>Bring Warmth to Your Glow.</p>
+        </div>
+        <div id="bronzer-products" class="product-grid"></div>
+    </section>
+
+    <section id="powders">
+        <div class="text">
+            <h1>POWDERS</h1>
+            <p>Set Your Look to Perfection.</p>
+        </div>
+        <div id="powder-products" class="product-grid"></div>
+    </section>
+
+    <section id="highlighters">
+        <div class="text">
+            <h1>HIGHLIGHTERS</h1>
+            <p>Let Your Glow Shine.</p>
+        </div>
+        <div id="highlighter-products" class="product-grid"></div>
+    </section>
+
+    <footer class="footer">
+
+        <div class="container footer-top">
+
+            <div class="brand">
+                <h2 class="logo">LUMÉRA<span>BEAUTY</span></h2>
+
+                <p class="brand-text">
+                    Enhancing your natural beauty, one touch at a time.
+                </p>
+
+                <div class="social">
+                    <a href="#" data-social="instagram" aria-label="Instagram" target="_blank" rel="noopener" hidden><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" data-social="tiktok" aria-label="TikTok" target="_blank" rel="noopener" hidden><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" data-social="pinterest" aria-label="Pinterest" target="_blank" rel="noopener" hidden><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="#" data-social="facebook" aria-label="Facebook" target="_blank" rel="noopener" hidden><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="makeup.html">Makeup</a></li>
+                    <li><a href="skin.html">Skincare</a></li>
+                    <li><a href="index.html#best-sellers">Best Sellers</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Customer Service</h3>
+
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html#faq">FAQ</a></li>
+                    <li><a href="contact.html#faq">Shipping &amp; Delivery</a></li>
+                    <li><a href="contact.html">Returns &amp; Refunds</a></li>
+                </ul>
+            </div>
+
+            <div class="newsletter">
+                <h3>A LITTLE BEAUTY IN YOUR INBOX</h3>
+
+                <p>
+                    Subscribe to receive exclusive offers, beauty tips and new arrivals.
+                </p>
+
+                <form id="newsletter-form">
+                    <input type="email" id="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+
+                <p class="form-message" id="message"></p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+
+                <p>© 2026 LUMÉRA BEAUTY. All rights reserved.</p>
+
+                <div class="payments">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                </div>
+
+                <p class="made-with-love">
+                    Made with love for your beauty.
+                    <i class="fa-solid fa-heart"></i>
+                </p>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="stock.js"></script>
+    <script src="recently-viewed.js"></script>
+    <script src="site-info.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="makeup.js"></script>
+
+</body>
+</html>

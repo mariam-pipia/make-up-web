@@ -1,0 +1,8 @@
+.login-body .auth-visual {
+    background-image: url("img/bg1.jpg");
+    background-position: center 30%;
+}
+
+.login-body .auth-panel {
+    max-width: 520px;
+}

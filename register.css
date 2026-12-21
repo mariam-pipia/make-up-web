@@ -1,0 +1,45 @@
+.register-body .auth-visual {
+    background-image: url("img/skin.jpg");
+}
+
+.register-body .auth-visual::before {
+    background: linear-gradient(180deg, rgba(92, 69, 69, 0.05) 25%, rgba(92, 69, 69, 0.66) 100%);
+}
+
+.auth-benefits {
+    display: grid;
+    gap: 12px;
+    max-width: 300px;
+    list-style: none;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    line-height: 1.25;
+}
+
+.auth-benefits li {
+    display: flex;
+    gap: 12px;
+}
+
+.auth-benefits li::before {
+    content: "✦";
+    flex: none;
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: var(--blush);
+}
+
+.register-body .auth-panel {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.register-body .auth-form {
+    gap: 16px;
+}
+
+@media (max-width: 880px) {
+    .auth-benefits {
+        font-size: 1.1rem;
+    }
+}

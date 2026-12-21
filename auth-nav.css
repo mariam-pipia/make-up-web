@@ -1,0 +1,129 @@
+.ri {
+    position: relative;
+}
+
+.ri .account-links {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 34px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+}
+
+.ri .account-links a {
+    margin: 0 7px;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+}
+
+.ri .account-links a:hover {
+    color: #a97878;
+}
+
+.ri .account-links a[data-auth="customer"]::before,
+.header-nav a[data-auth="customer"]::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 7px 2px 0;
+    border-radius: 50%;
+    background: #c69a9a;
+    vertical-align: middle;
+}
+
+.site-header .nav a[data-auth] {
+    white-space: nowrap;
+}
+
+
+.modal .checkout-account {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid #f0dedb;
+    border-radius: 12px;
+    background: #fdf1ef;
+    color: #5c4545;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.modal .checkout-account a {
+    color: #a97878;
+    border-bottom: 1px solid #c69a9a;
+}
+
+.modal input[readonly] {
+    background: #fdf1ef;
+    color: #8f7878;
+    cursor: not-allowed;
+}
+
+.header-nav a {
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .header-nav a[data-auth][href^="login.html"]:not([hidden]),
+    .header-nav a[data-auth="customer"]:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        font-size: 0;
+    }
+
+    .header-nav a[data-auth][href^="login.html"]::before,
+    .header-nav a[data-auth="customer"]::before {
+        content: "";
+        width: 22px;
+        height: 22px;
+        margin: 0;
+        border-radius: 0;
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .header-nav a[data-auth="customer"]::before {
+        background: #a97878;
+    }
+
+    .header-nav a[data-auth]::after {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header .header-nav {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-header {
+        padding-right: 26px;
+    }
+
+    .site-header .header-nav {
+        gap: 10px;
+    }
+
+    .site-header .logo {
+        font-size: 1.2rem;
+        letter-spacing: 0.08em;
+    }
+}
+
+@media (max-width: 360px) {
+    .site-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 10px;
+    }
+}

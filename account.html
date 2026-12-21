@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | LUMÉRA BEAUTY</title>
+    <meta name="robots" content="noindex">
+    <link rel="website icon" sizes="290x290" type="png" href="LUMÉRA Beauty Satin Bow Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Cart.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="auth-nav.css">
+    <link rel="stylesheet" href="auth-base.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+<body class="account-body">
+
+    <header class="site-header">
+        <a href="index.html" class="logo">LUMÉRA <span>BEAUTY</span></a>
+
+        <nav class="header-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="wishlist.html" class="wishlist-link">Wishlist <span class="wishlist-count">0</span></a>
+            <a href="login.html" data-auth="guest">Login</a>
+            <a href="register.html" data-auth="guest">Register</a>
+            <a href="account.html" data-auth="customer" aria-current="page" hidden>My Account</a>
+            <a href="Cart.html" class="cart-icon" aria-label="Open your beauty bag">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8h12l-1 12H7L6 8z"></path>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main class="account-page">
+        <div class="account-loading" id="account-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Loading your account...</p>
+        </div>
+
+        <div class="account-error" id="account-error" hidden>
+            <h1>We couldn't load your account</h1>
+            <p id="account-error-text"></p>
+            <button type="button" class="auth-button" id="retry-button">Try Again</button>
+        </div>
+
+        <div class="account-layout" id="account-layout" hidden>
+            <section class="account-hero">
+                <p class="auth-eyebrow">My Account</p>
+                <h1 class="account-greeting">Hello, <span id="greeting-name"></span></h1>
+                <p class="account-since" id="member-since"></p>
+            </section>
+
+            <div class="account-grid">
+                <aside class="account-menu">
+                    <nav aria-label="Account">
+                        <a href="#orders" data-section-link="orders">My Orders</a>
+                        <a href="#profile" data-section-link="profile">Personal Details</a>
+                        <a href="#password" data-section-link="password">Change Password</a>
+                    </nav>
+                    <button type="button" class="logout-button" id="logout-button">Log Out</button>
+                </aside>
+
+                <div class="account-content">
+                    <section class="account-section" id="section-orders" data-section="orders" aria-labelledby="orders-title">
+                        <div id="orders-list-view">
+                            <header class="section-head">
+                                <h2 id="orders-title">My Orders</h2>
+                                <p>Every order you place while logged in appears here.</p>
+                            </header>
+                            <div id="orders-list" aria-live="polite"></div>
+                        </div>
+
+                        <div id="order-detail-view" hidden>
+                            <button type="button" class="back-link" id="back-to-orders">&larr; All orders</button>
+                            <div id="order-detail" aria-live="polite"></div>
+                        </div>
+                    </section>
+
+                    <section class="account-section" id="section-profile" data-section="profile" aria-labelledby="profile-title" hidden>
+                        <header class="section-head">
+                            <h2 id="profile-title">Personal Details</h2>
+                            <p>Keep your name and email up to date.</p>
+                        </header>
+
+                        <div class="form-alert" id="profile-alert" role="alert" hidden></div>
+
+                        <form id="profile-form" class="auth-form account-form" novalidate>
+                            <div class="field">
+                                <label for="fullName">Full name</label>
+                                <input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="80" aria-describedby="fullName-error" required>
+                                <p class="field-error" id="fullName-error"></p>
+                            </div>
+
+                            <div class="field">
+                                <label for="email">Email address</label>
+                                <input type="email" id="email" name="email" autocomplete="email" maxlength="254" aria-describedby="email-error" required>
+                                <p class="field-error" id="email-error"></p>
+                            </div>
+
+                            <div class="field" id="profile-password-field" hidden>
+                                <label for="profileCurrentPassword">Current password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="profileCurrentPassword" name="currentPassword" autocomplete="current-password" placeholder="Required to change your email" aria-describedby="profileCurrentPassword-error">
+                                    <button type="button" class="toggle-password" aria-label="Show password" data-toggle-password>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                                </div>
+                                <p class="field-error" id="profileCurrentPassword-error"></p>
+                            </div>
+
+                            <button type="submit" class="auth-button" id="profile-button">Save Changes</button>
+                        </form>
+                    </section>
+
+                    <section class="account-section" id="section-password" data-section="password" aria-labelledby="password-title" hidden>
+                        <header class="section-head">
+                            <h2 id="password-title">Change Password</h2>
+                            <p>Changing your password signs you out on your other devices.</p>
+                        </header>
+
+                        <div class="form-alert" id="password-alert" role="alert" hidden></div>
+
+                        <form id="password-form" class="auth-form account-form" novalidate>
+                            <div class="field">
+                                <label for="currentPassword">Current password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="currentPassword" name="currentPassword" autocomplete="current-password" aria-describedby="currentPassword-error" required>
+                                    <button type="button" class="toggle-password" aria-label="Show password" data-toggle-password>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                                </div>
+                                <p class="field-error" id="currentPassword-error"></p>
+                            </div>
+
+                            <div class="field">
+                                <label for="newPassword">New password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="newPassword" name="newPassword" autocomplete="new-password" maxlength="128" aria-describedby="password-rules newPassword-error" required>
+                                    <button type="button" class="toggle-password" aria-label="Show password" data-toggle-password>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                                </div>
+                                <ul class="password-rules" id="password-rules">
+                                    <li data-rule="length">At least 8 characters</li>
+                                    <li data-rule="letter">One letter</li>
+                                    <li data-rule="number">One number</li>
+                                </ul>
+                                <p class="field-error" id="newPassword-error"></p>
+                            </div>
+
+                            <div class="field">
+                                <label for="confirmNewPassword">Confirm new password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="confirmNewPassword" name="confirmNewPassword" autocomplete="new-password" maxlength="128" aria-describedby="confirmNewPassword-error" required>
+                                    <button type="button" class="toggle-password" aria-label="Show password" data-toggle-password>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                                </div>
+                                <p class="field-error" id="confirmNewPassword-error"></p>
+                            </div>
+
+                            <button type="submit" class="auth-button" id="password-button">Update Password</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 LUMÉRA BEAUTY. All rights reserved.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="auth-form.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="account.js"></script>
+</body>
+</html>

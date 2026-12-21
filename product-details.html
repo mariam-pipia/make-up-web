@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Details | LUMÉRA BEAUTY</title>
+    <link rel="website icon" sizes="290x290" type="png" href="LUMÉRA Beauty Satin Bow Logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Cart.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="auth-nav.css">
+    <link rel="stylesheet" href="product-details.css">
+    <link rel="stylesheet" href="storefront.css">
+</head>
+<body class="pd-page">
+
+    <header class="site-header">
+        <a href="index.html" class="logo">LUMÉRA <span>BEAUTY</span></a>
+
+        <nav class="header-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Us</a>
+
+            <a href="wishlist.html" class="wishlist-link">
+                Wishlist <span class="wishlist-count">0</span>
+            </a>
+
+            <a href="login.html" data-auth="guest" data-auth-login>Login</a>
+            <a href="register.html" data-auth="guest">Register</a>
+            <a href="account.html" data-auth="customer" hidden>My Account</a>
+
+            <a href="Cart.html" class="cart-icon" aria-label="Open your beauty bag">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8h12l-1 12H7L6 8z"></path>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main class="pd-main">
+
+        <div class="pd-topbar" id="pd-topbar" hidden>
+            <nav class="pd-breadcrumb" id="pd-breadcrumb" aria-label="Breadcrumb"></nav>
+            <a class="pd-back" id="pd-back" href="index.html">&larr; Back to shop</a>
+        </div>
+
+        <section class="pd-skeleton" id="pd-loading" aria-label="Loading product" aria-busy="true">
+            <div class="pd-skel pd-skel--image"></div>
+            <div class="pd-skel-col">
+                <div class="pd-skel pd-skel--line pd-skel--short"></div>
+                <div class="pd-skel pd-skel--line pd-skel--title"></div>
+                <div class="pd-skel pd-skel--line pd-skel--short"></div>
+                <div class="pd-skel pd-skel--line"></div>
+                <div class="pd-skel pd-skel--line"></div>
+                <div class="pd-skel pd-skel--button"></div>
+            </div>
+        </section>
+
+        <section class="empty-cart" id="pd-message" role="status" hidden></section>
+
+        <article class="pd-product" id="pd-product" hidden></article>
+
+        <section class="pd-related" id="pd-related" aria-labelledby="pd-related-title" hidden>
+            <header class="pd-related__head">
+                <p class="pd-eyebrow">Complete your routine</p>
+                <h2 class="pd-related__title" id="pd-related-title">You May Also Love</h2>
+            </header>
+            <div class="pd-related-grid" id="pd-related-grid"></div>
+        </section>
+
+        <section class="pd-reviews" id="pd-reviews" aria-labelledby="pd-reviews-title" hidden>
+            <header class="pd-related__head">
+                <p class="pd-eyebrow">What customers say</p>
+                <h2 class="pd-related__title" id="pd-reviews-title">Reviews</h2>
+            </header>
+            <div class="reviews-layout">
+                <aside class="reviews-summary" id="reviews-summary" aria-live="polite"></aside>
+                <div class="reviews-main">
+                    <div class="reviews-toolbar">
+                        <p id="reviews-count"></p>
+                        <label for="reviews-sort">Sort by
+                            <select id="reviews-sort">
+                                <option value="newest">Newest</option>
+                                <option value="highest">Highest rating</option>
+                                <option value="lowest">Lowest rating</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="review-form-box"></div>
+                    <ul class="reviews-list" id="reviews-list" aria-live="polite"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="pd-recent" id="pd-recent" aria-labelledby="pd-recent-title" hidden>
+            <header class="pd-related__head">
+                <p class="pd-eyebrow">Picked up where you left off</p>
+                <h2 class="pd-related__title" id="pd-recent-title">Recently Viewed</h2>
+            </header>
+            <div class="pd-related-grid" id="pd-recent-grid"></div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 LUMÉRA BEAUTY. All rights reserved.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="stock.js"></script>
+    <script src="recently-viewed.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="product-details.js"></script>
+    <script src="product-reviews.js"></script>
+</body>
+</html>

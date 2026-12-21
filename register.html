@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | LUMÉRA BEAUTY</title>
+    <meta name="robots" content="noindex">
+    <link rel="website icon" sizes="290x290" type="png" href="LUMÉRA Beauty Satin Bow Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Cart.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="auth-nav.css">
+    <link rel="stylesheet" href="auth-base.css">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body class="register-body">
+
+    <header class="site-header">
+        <a href="index.html" class="logo">LUMÉRA <span>BEAUTY</span></a>
+
+        <nav class="header-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="wishlist.html" class="wishlist-link">Wishlist <span class="wishlist-count">0</span></a>
+            <a href="login.html" data-auth="guest">Login</a>
+            <a href="register.html" data-auth="guest" aria-current="page">Register</a>
+            <a href="account.html" data-auth="customer" hidden>My Account</a>
+            <a href="Cart.html" class="cart-icon" aria-label="Open your beauty bag">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8h12l-1 12H7L6 8z"></path>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="auth-visual" aria-hidden="true">
+                <div class="auth-visual__text">
+                    <p class="auth-eyebrow">Join LUMÉRA</p>
+                    <ul class="auth-benefits">
+                        <li>Follow every order from bag to doorstep</li>
+                        <li>Your details ready at checkout</li>
+                        <li>One place for your beauty history</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="auth-panel">
+                <p class="auth-eyebrow">Create account</p>
+                <h1 class="auth-title">Become a LUMÉRA insider</h1>
+                <p class="auth-subtitle">It only takes a moment.</p>
+
+                <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+                <form id="register-form" class="auth-form" novalidate>
+                    <div class="field">
+                        <label for="fullName">Full name</label>
+                        <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder="Your full name" maxlength="80" aria-describedby="fullName-error" required>
+                        <p class="field-error" id="fullName-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" aria-describedby="email-error" required>
+                        <p class="field-error" id="email-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Create a password" maxlength="128" aria-describedby="password-rules password-error" required>
+                            <button type="button" class="toggle-password" aria-label="Show password" data-toggle-password>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <ul class="password-rules" id="password-rules">
+                            <li data-rule="length">At least 8 characters</li>
+                            <li data-rule="letter">One letter</li>
+                            <li data-rule="number">One number</li>
+                        </ul>
+                        <p class="field-error" id="password-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword">Confirm password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Repeat your password" maxlength="128" aria-describedby="confirmPassword-error" required>
+                            <button type="button" class="toggle-password" aria-label="Show password" data-toggle-password>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="field-error" id="confirmPassword-error"></p>
+                    </div>
+
+                    <button type="submit" class="auth-button" id="register-button">Create Account</button>
+                </form>
+
+                <p class="auth-switch">Already have an account? <a href="login.html" id="login-link">Log in</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 LUMÉRA BEAUTY. All rights reserved.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="auth-form.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>

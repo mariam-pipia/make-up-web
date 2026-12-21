@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMÉRA | Admin Login</title>
+    <link rel="stylesheet" href="admin-login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="logo">
+                <h1>LUMÉRA</h1>
+                <span>BEAUTY</span>
+            </div>
+
+            <div class="login-heading">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your administrator account</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="username" autocomplete="username" placeholder="Enter username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" autocomplete="current-password" placeholder="Enter password" required>
+                        <i class="fa-regular fa-eye toggle-password" id="togglePassword"></i>
+                    </div>
+                </div>
+
+                <p id="message"></p>
+
+                <button type="submit" id="loginButton">
+                    SIGN IN
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <p>© 2026 LUMÉRA BEAUTY</p>
+                <span>ADMINISTRATOR PANEL</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="admin-login.js" defer></script>
+</body>
+</html>

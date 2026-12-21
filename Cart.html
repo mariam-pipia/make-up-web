@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Beauty Bag | LUMÉRA BEAUTY</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Cart.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="auth-nav.css">
+    <link rel="stylesheet" href="storefront.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">LUMÉRA <span>BEAUTY</span></a>
+
+        <nav class="header-nav">
+            <a href="index.html">Continue shopping</a>
+            <a href="wishlist.html" class="wishlist-link">Wishlist <span class="wishlist-count">0</span></a>
+            <a href="login.html" data-auth="guest" data-auth-login>Login</a>
+            <a href="register.html" data-auth="guest">Register</a>
+            <a href="account.html" data-auth="customer" hidden>My Account</a>
+
+            <a href="Cart.html" class="cart-icon" aria-label="Open your beauty bag">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8h12l-1 12H7L6 8z"></path>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+
+        <h1 class="page-title">Your Beauty Bag</h1>
+        <p class="page-subtitle" id="page-subtitle"></p>
+
+        <div class="cart-notice" id="cart-notice" role="status" hidden></div>
+
+        <section class="cart-layout" id="cart-layout" hidden>
+
+            <div class="cart-items" id="cart-items" aria-live="polite">
+            </div>
+
+            <aside class="summary" aria-label="Order summary">
+                <h2>Order summary</h2>
+
+                <div class="shipping-progress" id="shipping-progress">
+                    <p id="shipping-message"></p>
+                    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                </div>
+
+                <dl class="summary-rows">
+                    <div class="summary-row">
+                        <dt>Subtotal</dt>
+                        <dd id="subtotal">₾0</dd>
+                    </div>
+                    <div class="summary-row">
+                        <dt>Shipping</dt>
+                        <dd id="shipping">₾0</dd>
+                    </div>
+                    <div class="summary-row total-row">
+                        <dt>Total</dt>
+                        <dd id="total">₾0</dd>
+                    </div>
+                </dl>
+
+                <button class="btn btn-primary" id="checkout-btn" type="button">Proceed to Checkout</button>
+                <a href="index.html" class="btn btn-ghost">Continue Shopping</a>
+
+                <button class="clear-link" id="clear-btn" type="button">Empty my bag</button>
+            </aside>
+        </section>
+
+        <section class="empty-cart" id="empty-cart" hidden>
+            <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 8h12l-1 12H7L6 8z"></path>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                </svg>
+            </div>
+            <h2>Your beauty bag is waiting!</h2>
+            <p>Nothing here yet. Find your next favorite shade, serum or glow.</p>
+            <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+        </section>
+
+    </main>
+
+    <div class="modal-backdrop" id="modal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>© 2026 LUMÉRA BEAUTY. All rights reserved.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="stock.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="Cart.js"></script>
+</body>
+</html>

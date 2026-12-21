@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | LUMÉRA BEAUTY</title>
+    <meta name="description" content="Questions about an order, a product or your account? Send LUMÉRA BEAUTY a message and read answers to common questions.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LUMÉRA BEAUTY">
+    <meta property="og:title" content="Contact Us | LUMÉRA BEAUTY">
+    <meta property="og:description" content="Questions about an order, a product or your account? Send LUMÉRA BEAUTY a message.">
+    <link rel="website icon" sizes="290x290" type="png" href="LUMÉRA Beauty Satin Bow Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Cart.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="auth-nav.css">
+    <link rel="stylesheet" href="auth-base.css">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body class="contact-body">
+
+    <header class="site-header">
+        <a href="index.html" class="logo">LUMÉRA <span>BEAUTY</span></a>
+
+        <nav class="header-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="wishlist.html" class="wishlist-link">Wishlist <span class="wishlist-count">0</span></a>
+            <a href="login.html" data-auth="guest">Login</a>
+            <a href="register.html" data-auth="guest">Register</a>
+            <a href="account.html" data-auth="customer" hidden>My Account</a>
+            <a href="Cart.html" class="cart-icon" aria-label="Open your beauty bag">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8h12l-1 12H7L6 8z"></path>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-hero" aria-labelledby="contact-title">
+            <div class="contact-hero__text">
+                <p class="auth-eyebrow">Customer care</p>
+                <h1 id="contact-title">We're here to help</h1>
+                <p>Questions about an order, a product or your account? Send us a message and we'll reply by email.</p>
+            </div>
+        </section>
+
+        <section class="contact-layout">
+            <aside class="contact-info" aria-labelledby="support-title">
+                <h2 id="support-title">Customer support</h2>
+                <p>Every message from the form goes straight to our team, and we answer at the email address you give us.</p>
+
+                <dl class="contact-details" id="contact-details" hidden></dl>
+
+                <div class="contact-socials" id="contact-socials" hidden>
+                    <h3>Follow us</h3>
+                    <div class="contact-socials__links" id="contact-socials-links"></div>
+                </div>
+
+                <div class="contact-help">
+                    <h3>Quick help</h3>
+                    <ul>
+                        <li><a href="account.html#orders">Track your orders</a></li>
+                        <li><a href="forgot-password.html">Reset your password</a></li>
+                        <li><a href="#faq">Shipping and payment questions</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <div class="contact-form-card">
+                <h2>Send a message</h2>
+
+                <div class="form-alert" id="contact-alert" role="alert" hidden></div>
+
+                <form id="contact-form" class="auth-form" novalidate>
+                    <div class="contact-form__row">
+                        <div class="field">
+                            <label for="fullName">Full name</label>
+                            <input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="80" aria-describedby="fullName-error" required>
+                            <p class="field-error" id="fullName-error"></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" name="email" autocomplete="email" maxlength="254" aria-describedby="email-error" required>
+                            <p class="field-error" id="email-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" maxlength="120" aria-describedby="subject-error" required>
+                        <p class="field-error" id="subject-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" maxlength="3000" aria-describedby="message-count message-error" required></textarea>
+                        <p class="field-hint" id="message-count">0 / 3000</p>
+                        <p class="field-error" id="message-error"></p>
+                    </div>
+
+                    <div class="contact-trap" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <button type="submit" class="auth-button" id="contact-button">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="contact-faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>How much does shipping cost?</summary>
+                    <p>Orders under <span data-site="freeShippingFrom">₾150</span> have a flat <span data-site="shippingCost">₾10</span> shipping fee. Shipping is free on orders of <span data-site="freeShippingFrom">₾150</span> or more. The final amount is shown before you place your order.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I pay for my order?</summary>
+                    <p>You pay when your order is delivered. Online card payment isn't available yet.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How can I track my order?</summary>
+                    <p>If you ordered while logged in, open <a href="account.html#orders">My Orders</a> in your account to see every order and its current status. We also send an email when your order is being prepared, completed or cancelled.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I use a promo code?</summary>
+                    <p>Enter the code in the checkout window and press Apply. The discount appears in your order summary before you place the order. Each code has its own conditions, such as a minimum order amount or an expiry date.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>I forgot my password. What should I do?</summary>
+                    <p>Use <a href="forgot-password.html">Forgot password</a> on the login page. We'll email you a secure link that is valid for 30 minutes.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I change my name or email address?</summary>
+                    <p>Log in and open <a href="account.html#profile">My Account</a>, then choose Personal Details. Changing your email asks for your current password.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 LUMÉRA BEAUTY. All rights reserved.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="auth-form.js"></script>
+    <script src="site-info.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="contact.js"></script>
+</body>
+</html>
