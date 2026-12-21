@@ -857,3 +857,164 @@
 [data-site-block][hidden] {
     display: none !important;
 }
+
+/* ===== Phone layout (added for mobile) ===== */
+@media (max-width: 600px) {
+    /* Header: compact logo, small menu, one row for account + search + cart */
+    .nav {
+        padding: 10px 14px 6px;
+        row-gap: 6px;
+    }
+
+    .shua .src,
+    .nav .shua img {
+        width: 130px;
+        height: auto;
+    }
+
+    .nav .le {
+        gap: 0;
+    }
+
+    .nav .le a {
+        margin: 3px 7px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+    }
+
+    .nav .ri {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 14px;
+    }
+
+    .ri .account-links {
+        flex-basis: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .ri .account-links a {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+    }
+
+    .input-container {
+        width: auto;
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 280px;
+    }
+
+    .footer-links li a {
+        padding-left: 0;
+    }
+
+    .cart-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    /* Hero banner */
+    .pic {
+        margin: 4px 14px 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .pic .btn {
+        bottom: 8%;
+    }
+
+    .pic .btn button {
+        width: 96px;
+        height: 34px;
+        font-size: 12px;
+    }
+
+    /* Best sellers: smaller cards, normal spacing */
+    .gallery {
+        padding: 8px 0 24px;
+    }
+
+    .gallery .text,
+    .text {
+        margin: 36px 20px 0;
+        text-align: center;
+    }
+
+    .gallery .text h2 {
+        font-size: 22px;
+        letter-spacing: 0.12em;
+        margin: 0;
+    }
+
+    .gallery-track {
+        margin-top: 20px;
+        gap: 14px;
+    }
+
+    .gallery-track img {
+        width: 150px;
+        height: 190px;
+        border-radius: 12px;
+    }
+
+    /* Categories */
+    .lumera-categories {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    /* Footer */
+    .footer {
+        margin-top: 56px;
+    }
+
+    .footer .container {
+        padding: 0 20px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 20px;
+        padding: 44px 0 32px;
+    }
+
+    .footer .logo {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .brand-text {
+        max-width: none;
+        margin: 16px 0 20px;
+    }
+
+    .footer h3 {
+        margin-bottom: 16px;
+    }
+
+    .footer-links {
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+
+    .footer-links a {
+        font-size: 14px;
+    }
+
+    .newsletter h3 {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+}
